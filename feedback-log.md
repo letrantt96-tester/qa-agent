@@ -10,3 +10,4 @@
 | 2026-12-23 | Sửa dòng chức năng: Chứng chỉ, Playwright, Công cụ là danh mục của Shop | Quan sát thực tế trang web |
 | 2026-12-23 | Tách câu hỏi cần xác nhận khỏi spec sang `qna/`; mã đổi từ `CX-NN` sang `<MÃ>-CX-NN` | Spec chỉ chứa điều đã rõ; câu hỏi mơ hồ có vòng đời riêng |
 | 2026-12-23 | Thay khung bài tập cũ trên GitHub (README, 3 skill, docs ví dụ, outputs/) bằng cấu trúc hiện tại; gộp `.gitignore` | Người dùng chọn thay toàn bộ; vẫn khôi phục được từ commit 1edc2ad |
+| 2026-12-23 | Xoá CLAUDE.md | Claude Code từ bản 2.1.277 tự đọc AGENTS.md khi không có CLAUDE.md; tránh trùng lặp |
