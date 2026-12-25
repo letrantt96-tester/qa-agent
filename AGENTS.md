@@ -1,5 +1,4 @@
 # AGENTS.md — Quy tắc chung repo qa-agent
-> Mọi phiên chat phải đọc file này trước khi làm bất cứ việc gì. Quy ước cho AI chỉ ghi ở đây; README dành cho người đọc.
 
 ## Mục lục
 1. [Dự án](#1-dự-án)
