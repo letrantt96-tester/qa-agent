@@ -17,7 +17,7 @@
 ## 2. Nguyên tắc làm việc
 - Trả lời bằng tiếng Việt; code, tên file và commit viết bằng tiếng Anh.
 - Chỉ dựa trên hành vi quan sát được. Yêu cầu chưa rõ thì ghi "Cần xác nhận" và hỏi lại, không đoán.
-- Chỉ kết luận PASS/FAIL khi có evidence: ảnh chụp, log, URL, dữ liệu đã dùng.
+- Chỉ kết luận PASS/FAIL khi có evidence (ảnh, log, dữ liệu đã dùng). Mọi ảnh trong `evidence/`, kể cả ảnh khảo sát cho spec và `qna/`, chụp bằng skill [get-evidence](.agents/skills/get-evidence/SKILL.md): thấy URL trên thanh địa chỉ thật, khoanh đỏ phần chứng minh (FAIL kèm Actual/Expected, quan sát kèm Observed).
 - Việc lớn (nhiều file, nhiều chức năng): trình bày kế hoạch ngắn, chờ duyệt rồi mới làm.
 
 ## 3. An toàn khi test
@@ -25,13 +25,13 @@
 - Tài khoản, mật khẩu để trong `.env` (không commit, không ghi vào file này). Dữ liệu tự tạo (tài khoản, đơn hàng, bình luận) đặt tiền tố `qa-`, chỉ tạo trên Dev, không tạo trên Prod.
 
 ## 4. Quy ước đầu ra
-- `docs/`: spec, tên `NN-<feature>.md`. `qna/`: câu hỏi cần xác nhận, cùng tên file với spec. `requirements/`: tài liệu gốc, giữ nguyên. `test-cases/`, `bugs/`, `reports/`, `tests/`, `evidence/`: tên `YYYY-MM-DD-<feature>.md`.
-- Bug gồm: Tiêu đề, Môi trường, Bước tái hiện, Kết quả mong đợi, Kết quả thực tế, Mức độ, Evidence.
+- `docs/`: spec, tên `NN-<feature>.md`. `qna/`: câu hỏi cần xác nhận, cùng tên file với spec. `requirements/`: tài liệu gốc, giữ nguyên. `test-cases/`, `bugs/`, `reports/`, `evidence/`: tên `YYYY-MM-DD-<feature>.md`. Repo này chỉ dùng Playwright để chụp evidence (skill get-evidence); code automation (Playwright Test, `tests/`, `playwright.config`) để ở folder riêng `../playwright-ai`.
+- Viết hoặc review test case: đọc và làm theo [write-test-case](.agents/skills/write-test-case/SKILL.md). Ghi bug: đọc và làm theo [bug-report](.agents/skills/bug-report/SKILL.md); bug gồm Tiêu đề, Môi trường, Bước tái hiện, Kết quả mong đợi, Kết quả thực tế, Mức độ (4 mức, định nghĩa trong skill), Evidence.
 
 ## 5. Viết spec
 - Mỗi quy tắc phải kiểm chứng được. Không ghi dữ liệu dễ đổi (SKU, ID, giá, danh sách sản phẩm); cần thì lấy mới từ Store API.
 - Spec chỉ ghi điều đã rõ. Điều chưa rõ ghi vào `qna/`, quy tắc liên quan ghi nguồn "chờ <mã câu hỏi>". Có câu trả lời thì ghi vào `qna/`, sửa quy tắc, đổi nguồn sang XN.
-- Mã quy tắc (`SHOP-01`) và mã câu hỏi (`SHOP-CX-01`) cố định: mã mới luôn lấy số tiếp theo kể cả khi chèn giữa bảng; không đánh số lại, không dùng lại số đã bỏ.
+- Mã quy tắc (`SHOP-01`), câu hỏi (`SHOP-CX-01`), test case (`SHOP-TC-01`), bug (`SHOP-BUG-01`) cố định: mã mới luôn lấy số tiếp theo kể cả khi chèn giữa bảng; không đánh số lại, không dùng lại số đã bỏ.
 - Nguồn: QS quan sát trực tiếp, CH suy từ cấu hình trong mã trang, XN đã xác nhận (kèm mã câu hỏi), TL theo tài liệu trong `requirements/`. Spec hết câu hỏi mở mới chuyển "Đã duyệt" và mới viết test case.
 
 ## 6. Feedback loop

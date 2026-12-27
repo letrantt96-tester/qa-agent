@@ -12,3 +12,6 @@ Thumbs.db
 __pycache__/
 .idea/
 .vscode/
+
+# Node (playwright chỉ dùng cho skill get-evidence)
+node_modules/

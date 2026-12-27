@@ -1,0 +1,9 @@
+{
+  "name": "qa-agent",
+  "private": true,
+  "type": "module",
+  "description": "QA workspace for the WooCommerce course shop: specs, test cases, bugs and evidence. Playwright is used only by the get-evidence skill; automation tests live in a separate Playwright folder.",
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}
