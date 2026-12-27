@@ -12,3 +12,4 @@
 | 2026-12-23 | Thay khung bài tập cũ trên GitHub (README, 3 skill, docs ví dụ, outputs/) bằng cấu trúc hiện tại; gộp `.gitignore` | Người dùng chọn thay toàn bộ; vẫn khôi phục được từ commit 1edc2ad |
 | 2026-12-23 | Xoá CLAUDE.md | Claude Code từ bản 2.1.277 tự đọc AGENTS.md khi không có CLAUDE.md; tránh trùng lặp |
 | 2026-12-27 | Đổi hệ thống cần test sang 2 môi trường: Prod `e-commerce.hoctest.com`, Dev `e-commerce-dev.hoctest.com` (thay `ecom.thuchanhtest.com`). Tạm thời chỉ tạo dữ liệu `qa-` trên Dev. Spec 01 bỏ domain cố định, ghi lại phần đã đối chiếu trên môi trường mới | Người dùng gửi link 2 môi trường. Chưa xác nhận có được tạo dữ liệu trên Prod hay không |
+| 2026-12-27 | Môi trường mặc định để viết spec và chạy test là Dev; không tạo dữ liệu trên Prod (bỏ điều kiện tạm "cho tới khi xác nhận") | Người dùng trả lời câu hỏi về môi trường mặc định và dữ liệu trên Prod |

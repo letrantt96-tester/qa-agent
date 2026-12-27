@@ -10,6 +10,7 @@
 
 ## 1. Dự án
 - Hệ thống cần test (shop WordPress/WooCommerce bán khoá học QA), 2 môi trường: Prod https://e-commerce.hoctest.com/, Dev https://e-commerce-dev.hoctest.com/ (tiêu đề có "(DEV)", dữ liệu khác Prod).
+- Môi trường mặc định để viết spec và chạy test: Dev.
 - Chức năng, theo thứ tự viết spec: Shop & danh mục, tìm kiếm, chi tiết sản phẩm, giỏ hàng, thanh toán, tài khoản, blog, điều hướng chung.
 - Giao diện trộn tiếng Việt và tiếng Anh: kiểm tra đúng chữ đang hiển thị, không tự dịch.
 
@@ -21,7 +22,7 @@
 
 ## 3. An toàn khi test
 - Không thanh toán thật, không nhập thẻ thật. Không chạy test tải hay test bảo mật khi chưa được cho phép.
-- Tài khoản, mật khẩu để trong `.env` (không commit, không ghi vào file này). Dữ liệu tự tạo (tài khoản, đơn hàng, bình luận) đặt tiền tố `qa-`, chỉ tạo trên Dev cho tới khi xác nhận được tạo trên Prod.
+- Tài khoản, mật khẩu để trong `.env` (không commit, không ghi vào file này). Dữ liệu tự tạo (tài khoản, đơn hàng, bình luận) đặt tiền tố `qa-`, chỉ tạo trên Dev, không tạo trên Prod.
 
 ## 4. Quy ước đầu ra
 - `docs/`: spec, tên `NN-<feature>.md`. `qna/`: câu hỏi cần xác nhận, cùng tên file với spec. `requirements/`: tài liệu gốc, giữ nguyên. `test-cases/`, `bugs/`, `reports/`, `tests/`, `evidence/`: tên `YYYY-MM-DD-<feature>.md`.
