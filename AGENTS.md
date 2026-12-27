@@ -17,7 +17,7 @@
 ## 2. Nguyên tắc làm việc
 - Trả lời bằng tiếng Việt; code, tên file và commit viết bằng tiếng Anh.
 - Chỉ dựa trên hành vi quan sát được. Yêu cầu chưa rõ thì ghi "Cần xác nhận" và hỏi lại, không đoán.
-- Chỉ kết luận PASS/FAIL khi có evidence (ảnh, log, dữ liệu đã dùng). Mọi ảnh trong `evidence/`, kể cả ảnh khảo sát cho spec và `qna/`, chụp bằng skill [get-evidence](.agents/skills/get-evidence/SKILL.md): thấy URL trên thanh địa chỉ thật, khoanh đỏ phần chứng minh (FAIL kèm Actual/Expected, quan sát kèm Observed).
+- Chỉ kết luận PASS/FAIL khi có evidence (ảnh, log, dữ liệu đã dùng). Mọi ảnh trong `evidence/`, kể cả ảnh khảo sát cho spec và `qna/`, chụp bằng skill [get-evidence](.agents/skills/get-evidence/SKILL.md): thấy URL trên thanh địa chỉ thật, khoanh đỏ phần chứng minh (FAIL kèm Actual/Expected, quan sát kèm Observed). Sau mỗi lần chạy test, kể cả automation ở `../playwright-ai`, luôn chụp evidence cho từng test case đã chạy. Được nhờ tạo test auto thì chỉ viết, không tự chạy test hay chụp evidence; chỉ chạy khi người dùng bảo.
 - Việc lớn (nhiều file, nhiều chức năng): trình bày kế hoạch ngắn, chờ duyệt rồi mới làm.
 
 ## 3. An toàn khi test

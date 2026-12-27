@@ -54,10 +54,10 @@ Evidence là thứ duy nhất cho phép người khác tin một kết luận PA
 **Có thao tác (bấm, nhập, chọn)**: viết script chạy cho cả lượt test của một chức năng, lưu ở `evidence-scripts/YYYY-MM-DD-<feature>.mjs`. Đây là script lấy evidence cho lượt test trong repo này, không phải bộ test automation: code automation (Playwright Test) để ở folder Playwright riêng (AGENTS.md mục 4). Mỗi test case làm các bước, đọc giá trị, quyết định PASS/FAIL, rồi chụp:
 
 ```js
-import { launchEvidenceBrowser, captureEvidence } from '../.agents/skills/get-evidence/scripts/evidence.mjs';
+import { launchEvidenceBrowser, captureEvidence, evidenceStamp } from '../.agents/skills/get-evidence/scripts/evidence.mjs';
 
 const BASE = process.env.BASE_URL ?? 'https://e-commerce-dev.hoctest.com'; // Dev mặc định, xem AGENTS.md
-const DAY = '2026-12-27';
+const { day: DAY, time: TIME } = evidenceStamp(); // ngày, giờ chạy (GMT+7), không ghi cứng
 const LOG = { file: `evidence/${DAY}-shop.md`, heading: 'Danh sách sản phẩm & danh mục' };
 const { page, close } = await launchEvidenceBrowser();
 try {
@@ -72,7 +72,7 @@ try {
     highlight: page.locator('.woocommerce-result-count'),
     actual: `"${text}" with ${cards} product cards on the page`,
     expected: `SHOP-02: "Showing all ${cards} results"`,
-    out: `evidence/${DAY}-shop-SHOP-TC-02.png`,
+    out: `evidence/${DAY}-${TIME}-shop-SHOP-TC-02.png`,
     log: { ...LOG, data: 'Không cần dữ liệu riêng', check: `"${text}" so với ${cards} thẻ sản phẩm` },
   });
 } finally {
@@ -93,14 +93,15 @@ Khi kết quả chỉ thấy lúc rê chuột (nút trên thẻ sản phẩm, mi
 ```
 node .agents/skills/get-evidence/scripts/evidence.mjs --url https://e-commerce-dev.hoctest.com/shop/ \
   --highlight 'select[name="orderby"]' --id SHOP-TC-14 --status PASS \
-  --out evidence/2026-12-27-shop-SHOP-TC-14.png --log evidence/2026-12-27-shop.md --check "6 lựa chọn đúng thứ tự"
+  --out evidence/2026-12-27-0915-shop-SHOP-TC-14.png --log evidence/2026-12-27-shop.md --check "6 lựa chọn đúng thứ tự"
 ```
 
 Dòng lệnh không tự đọc giá trị trước khi chụp. Chỉ dùng khi đã biết kết quả, và vẫn phải đối chiếu `highlightedText` trong JSON trả về.
 
 ## 5. Lưu và cập nhật
 
-- Ảnh: `evidence/YYYY-MM-DD-<feature>-<MÃ>-TC-NN.png`, thêm `-2`, `-3` nếu một test case có nhiều ảnh. Ảnh cho bug không thuộc test case nào: `evidence/YYYY-MM-DD-<feature>-<MÃ>-BUG-NN.png`, chụp ở chế độ FAIL. Ảnh quan sát: `evidence/YYYY-MM-DD-<feature>-<mã câu hỏi hoặc quy tắc>.png`, ví dụ `2026-12-27-cart-CART-CX-04.png`, chụp ở chế độ OBSERVED.
+- Tên ảnh có ngày và giờ chạy (`YYYY-MM-DD-HHmm`, GMT+7) để lần chạy sau không ghi đè ảnh lần trước. Trong script lấy từ `evidenceStamp()`, gọi một lần ở đầu; không ghi cứng ngày giờ. Ảnh chụp trước quy ước này giữ nguyên tên.
+- Ảnh: `evidence/YYYY-MM-DD-HHmm-<feature>-<MÃ>-TC-NN.png`, thêm `-2`, `-3` nếu một test case có nhiều ảnh. Ảnh cho bug không thuộc test case nào: `evidence/YYYY-MM-DD-HHmm-<feature>-<MÃ>-BUG-NN.png`, chụp ở chế độ FAIL. Ảnh quan sát: `evidence/YYYY-MM-DD-HHmm-<feature>-<mã câu hỏi hoặc quy tắc>.png`, ví dụ `2026-12-27-0915-cart-CART-CX-04.png`, chụp ở chế độ OBSERVED.
 - Log: `evidence/YYYY-MM-DD-<feature>.md`. Truyền `log` để script tự ghi mục gồm thời điểm, trình duyệt, URL, dữ liệu đã dùng, điều đã so, Actual/Expected (khi FAIL) và ảnh. `data` ghi giá trị thật đã dùng: evidence là ảnh chụp tại một thời điểm, nên khác spec và test case, ở đây cần giá trị cụ thể.
 - Cập nhật test case: cột Trạng thái là `PASS` hoặc `FAIL`, cột Evidence link tới ảnh. Không chạy được (thiếu dữ liệu, trang lỗi không liên quan) thì ghi `BLOCKED` kèm lý do.
 - Có FAIL thì ghi bug bằng skill [bug-report](../bug-report/SKILL.md), dùng luôn ảnh của test case làm evidence.

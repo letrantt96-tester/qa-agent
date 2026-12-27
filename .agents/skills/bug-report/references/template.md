@@ -23,5 +23,5 @@ Theo <MÃ>-NN: <nội dung>.
 <Điều quan sát được, chữ hiển thị chép nguyên văn trong ngoặc kép>.
 
 **Evidence**
-- ![<mô tả ảnh>](../evidence/YYYY-MM-DD-<feature>-<MÃ>-TC-NN.png) (ảnh của test case; bug ngoài test case thì `...-<MÃ>-BUG-NN.png`)
+- ![<mô tả ảnh>](../evidence/YYYY-MM-DD-HHmm-<feature>-<MÃ>-TC-NN.png) (ảnh của test case; bug ngoài test case thì `...-<MÃ>-BUG-NN.png`)
 - <URL, mã HTTP, log hoặc dữ liệu đã dùng>

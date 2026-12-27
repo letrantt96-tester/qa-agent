@@ -59,7 +59,7 @@ Phân vân giữa hai mức thì chọn mức thấp hơn và nói lý do phân 
 
 - Chụp bằng skill [get-evidence](../get-evidence/SKILL.md): ảnh có thanh địa chỉ thật, khung đỏ quanh điểm sai, ghi chú Actual/Expected.
   - Bug phát hiện khi chạy test case: dùng luôn ảnh FAIL của test case đó.
-  - Bug ngoài test case: chụp ở chế độ FAIL với mã bug, ảnh tên `evidence/YYYY-MM-DD-<feature>-<MÃ>-BUG-NN.png`.
+  - Bug ngoài test case: chụp ở chế độ FAIL với mã bug, ảnh tên `evidence/YYYY-MM-DD-HHmm-<feature>-<MÃ>-BUG-NN.png`.
 - Thêm phần không chụp được: phản hồi HTTP (URL, mã trạng thái), log console, dữ liệu đã dùng. Dữ liệu ghi giá trị thật tại thời điểm test (slug sản phẩm, giá đang hiển thị). Khác với spec và test case: evidence là ảnh chụp tại một thời điểm, nên cần giá trị cụ thể để người khác đối chiếu.
 - **Không đưa mật khẩu, cookie, token hay email thật vào evidence.** Log mạng và ảnh chụp dễ dính mấy thứ này, nên che hoặc xoá trước khi lưu.
 - Người dùng có ảnh nhưng chưa lưu, hoặc chưa chụp được: vẫn ghi bug, nhưng mục Evidence ghi "Cần bổ sung: <thiếu gì>". Đường dẫn ảnh dự kiến ghi dạng code (`evidence/...png`), không ghi dạng link để tránh link hỏng. Nhắc người dùng trong báo cáo.
