@@ -13,7 +13,7 @@
  *   const info = await captureEvidence(page, {
  *     id: 'SHOP-TC-02', status: 'PASS',
  *     highlight: page.locator('.woocommerce-result-count'),
- *     out: 'evidence/2026-12-27-shop-SHOP-TC-02.png',
+ *     out: 'evidence/2026-12-27-0915-shop-SHOP-TC-02.png',
  *     log: { file: 'evidence/2026-12-27-shop.md', data: '...', check: '...' },
  *   });
  *   await close();
@@ -37,6 +37,15 @@ const executableByContext = new WeakMap();
 /** Current time in GMT+7 as "YYYY-MM-DD HH:mm:ss". */
 function nowGmt7() {
   return new Date().toLocaleString('sv-SE', { timeZone: TIME_ZONE });
+}
+
+/**
+ * Date and time for evidence file names, in GMT+7: { day: "YYYY-MM-DD", time: "HHmm" }.
+ * Call it once at the start of a run so every image of that run shares the same stamp.
+ */
+export function evidenceStamp() {
+  const [day, time] = nowGmt7().split(' ');
+  return { day, time: time.slice(0, 5).replace(':', '') };
 }
 
 /**
