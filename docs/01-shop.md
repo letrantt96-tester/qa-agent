@@ -3,10 +3,10 @@
 | Mục | Nội dung |
 |---|---|
 | Mã chức năng | SHOP |
-| Trạng thái | Nháp, chờ review (v0.1) |
-| URL | `https://ecom.thuchanhtest.com/` (trang chủ), `/shop/`, `/product-category/<slug>/` |
-| Nguồn | Quan sát ngày 2026-12-23: mã HTML của trang, Store API, gọi thử Add to cart. Chưa xem giao diện trên trình duyệt thật. |
-| Dữ liệu | Không ghi trong spec vì dễ thay đổi. Khi cần, lấy mới từ `https://ecom.thuchanhtest.com/wp-json/wc/store/v1/products` (sản phẩm) và `.../products/categories` (danh mục). |
+| Trạng thái | Nháp, chờ review (v0.2) |
+| URL | `/` (trang chủ), `/shop/`, `/product-category/<slug>/` trên Prod và Dev (domain xem [AGENTS.md](../AGENTS.md#1-dự-án)) |
+| Nguồn | 2026-12-23, trên domain cũ `ecom.thuchanhtest.com`: mã HTML của trang, Store API, gọi thử Add to cart. 2026-12-27, gọi HTTP trên Prod và Dev: SHOP-01 (tiêu đề, menu), SHOP-02, SHOP-03, SHOP-06, giá trị `orderby` của SHOP-07, SHOP-12 khớp; các quy tắc khác chưa đối chiếu lại. Chưa xem giao diện trên trình duyệt thật. |
+| Dữ liệu | Không ghi trong spec vì dễ thay đổi; Prod và Dev có dữ liệu khác nhau. Khi cần, lấy mới từ `/wp-json/wc/store/v1/products` (sản phẩm) và `/wp-json/wc/store/v1/products/categories` (danh mục) của đúng môi trường đang test. |
 | Câu hỏi mở | [qna/01-shop.md](../qna/01-shop.md). Quy tắc có nguồn "chờ SHOP-CX-xx" là chưa chốt. |
 
 ## Mục lục
@@ -41,7 +41,7 @@ Cho khách xem toàn bộ khoá học đang bán, lọc theo danh mục, sắp x
 
 | Mã | Quy tắc | Nguồn |
 |---|---|---|
-| SHOP-01 | Trang chủ và `/shop/` hiển thị cùng một danh sách gồm mọi sản phẩm đang bán, H1 "Shop". Tiêu đề tab: trang chủ "E-Commerce – Khoá học QA & Testing", `/shop/` "Shop – E-Commerce". Menu "Shop" dẫn về trang chủ. | QS |
+| SHOP-01 | Trang chủ và `/shop/` hiển thị cùng một danh sách gồm mọi sản phẩm đang bán, H1 "Shop". Tiêu đề tab: trang chủ "E-Commerce – Khoá học QA & Testing", `/shop/` "Shop – E-Commerce"; trên Dev, sau "E-Commerce" có thêm " (DEV)". Menu "Shop" dẫn về trang chủ. | QS |
 | SHOP-02 | Khi mọi sản phẩm nằm trên một trang, dòng đếm hiển thị "Showing all N results", với N bằng đúng số thẻ sản phẩm đang hiển thị. | QS |
 | SHOP-03 | Khi số sản phẩm không vượt số tối đa mỗi trang: không có thanh phân trang và `/shop/page/2/` trả về 404. | QS, chờ SHOP-CX-02 |
 | SHOP-04 | Mỗi thẻ sản phẩm gồm ảnh, nhãn "Sale!" (khi đang giảm giá), tên, giá và nút "Add to cart". Bấm ảnh hoặc tên thì mở `/product/<slug>/`. | QS |
